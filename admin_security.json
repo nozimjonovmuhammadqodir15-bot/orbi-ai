@@ -1,0 +1,11 @@
+{
+  "masterPassword": "nozimjonov_tkd",
+  "maxAttempts": 5,
+  "adminName": "Muhammadqodir Nozimjonov",
+  "adminEmail": "rizayevasayyora9494@gmail.com",
+  "adminPhone": "+998 90 000 00 00",
+  "smsEnabled": true,
+  "allowedAdmins": [
+    "rizayevasayyora9494@gmail.com"
+  ]
+}

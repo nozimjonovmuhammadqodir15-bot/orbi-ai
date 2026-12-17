@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Söhne", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color-scheme: dark;
+    background-color: #212121;
+    color: #ececec;
+  }
+}
+
+/* ChatGPT & Claude Style Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #565656;
+}
+
+/* Typography styles for chat */
+.markdown-body {
+  color: #ececec;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.markdown-body p {
+  margin-bottom: 0.85em;
+}
+
+.markdown-body p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  color: #ffffff;
+  font-weight: 600;
+  margin-top: 1.2em;
+  margin-bottom: 0.5em;
+  letter-spacing: -0.015em;
+}
+
+.markdown-body h1 { font-size: 1.35em; }
+.markdown-body h2 { font-size: 1.2em; }
+.markdown-body h3 { font-size: 1.1em; }
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 1.35em;
+  margin-bottom: 0.85em;
+}
+
+.markdown-body li {
+  margin-bottom: 0.35em;
+}
+
+.markdown-body pre {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+}
+
+.markdown-body blockquote {
+  border-left: 3px solid #555;
+  padding-left: 1em;
+  color: #b4b4b4;
+  margin: 0.85em 0;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 14px;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid #383838;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.markdown-body th {
+  background-color: #2a2a2a;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.theme-light .markdown-body {
+  color: #1f2937;
+}
+
+.theme-light .markdown-body h1,
+.theme-light .markdown-body h2,
+.theme-light .markdown-body h3,
+.theme-light .markdown-body h4 {
+  color: #0f172a;
+}
+
+.theme-light .markdown-body blockquote {
+  border-left-color: #cbd5e1;
+  color: #475569;
+}
+
+.theme-light .markdown-body th,
+.theme-light .markdown-body td {
+  border-color: #cbd5e1;
+}
+
+.theme-light .markdown-body th {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.theme-light .text-neutral-200 {
+  color: #0f172a;
+}
+
+.theme-light .text-neutral-400 {
+  color: #475569;
+}

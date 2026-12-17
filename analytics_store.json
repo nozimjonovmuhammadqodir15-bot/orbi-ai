@@ -1,0 +1,456 @@
+{
+  "visitors": {
+    "vis_user_sayyora": {
+      "firstSeen": 1790598380178,
+      "lastSeen": 1790598380178,
+      "ip": "127.0.0.1",
+      "count": 1
+    },
+    "vis_x6qwx0s_1790598475650": {
+      "firstSeen": 1790661599259,
+      "lastSeen": 1795865619241,
+      "ip": "198.163.195.117, 169.254.169.126",
+      "count": 129
+    },
+    "127.0.0.1": {
+      "firstSeen": 1792659253322,
+      "lastSeen": 1795862478573,
+      "ip": "127.0.0.1",
+      "count": 19
+    },
+    "smoke_test": {
+      "firstSeen": 1795793617788,
+      "lastSeen": 1795793617788,
+      "ip": "127.0.0.1",
+      "count": 1
+    }
+  },
+  "totalMessages": 46,
+  "modeCounts": {
+    "general": 22,
+    "code": 1,
+    "web_search": 0,
+    "deep_search": 0,
+    "computer_use": 6,
+    "agent": 15,
+    "data_analysis": 0,
+    "video_search": 0,
+    "maps_grounding": 2
+  },
+  "queryLogs": [
+    {
+      "id": "q-1795865655882-dk2s",
+      "query": "Video: tog' cho'qqisida turgan kuchuk",
+      "mode": "agent",
+      "timestamp": 1795865655882,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795865640679-hmij",
+      "query": "Image: kuchuk rasmini yasab ber u tog' ustida turga bo'ls",
+      "mode": "agent",
+      "timestamp": 1795865640679,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795865571950-qx2n",
+      "query": "Image: kuchuk rasmini yasab ber u tog' ustida turga bo'ls",
+      "mode": "agent",
+      "timestamp": 1795865571950,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795865428741-ujl6",
+      "query": "Image: kuchuk rasmini yasab ber u tog' ustida turga bo'ls",
+      "mode": "agent",
+      "timestamp": 1795865428741,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795865336663-pkby",
+      "query": "Video: tog' cho'qqisida turgan kuchuk",
+      "mode": "agent",
+      "timestamp": 1795865336663,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795865310914-svu1",
+      "query": "Image: kuchuk rasmini yasab ber u tog' ustida turga bo'ls",
+      "mode": "agent",
+      "timestamp": 1795865310914,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795864146263-yfyf",
+      "query": "Video: Toshkent tungi chiroqlari",
+      "mode": "agent",
+      "timestamp": 1795864146263,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795864137376-szbc",
+      "query": "Video: Kamera qorli tog choqqilari ustidan uchib otadi",
+      "mode": "agent",
+      "timestamp": 1795864137376,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795864126886-2dbx",
+      "query": "Image: Chorvoq tog'larida quyosh botishi, sokin ko'l",
+      "mode": "agent",
+      "timestamp": 1795864126886,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795863598697-rnci",
+      "query": "Video: Kamera qorli tog choqqilari ustidan uchib otadi",
+      "mode": "agent",
+      "timestamp": 1795863598697,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795863551965-q71k",
+      "query": "Image: Futuristik Toshkent shahri tungi osmon ostida, neo",
+      "mode": "agent",
+      "timestamp": 1795863551965,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795862478573-x3o1",
+      "query": "sen rasm chiza olasanmi?",
+      "mode": "general",
+      "timestamp": 1795862478573,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795793617789-1j4v",
+      "query": "Toshkentdagi mashhur kafe manzillarini ayt",
+      "mode": "maps_grounding",
+      "timestamp": 1795793617789,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795793556717-lihw",
+      "query": "Toshkentdagi mashhur kafe manzillarini ayt",
+      "mode": "maps_grounding",
+      "timestamp": 1795793556717,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795689296783-4ole",
+      "query": "shunga o'xshash yana bitta yoz",
+      "mode": "general",
+      "timestamp": 1795689296783,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1795689256818-rty8",
+      "query": "shunga o'xshash yana bitta yoz",
+      "mode": "general",
+      "timestamp": 1795689256818,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1794637119489-m2xk",
+      "query": "Kun.uz saytiga kirib oxirgi yangiliklarni ko'rsat",
+      "mode": "computer_use",
+      "timestamp": 1794637119489,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1794637117994-nocs",
+      "query": "Uzum Market saytida noutbuk qidir va narxlarni ko'rsat",
+      "mode": "computer_use",
+      "timestamp": 1794637117994,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Moliya"
+    },
+    {
+      "id": "q-1794637080846-6e35",
+      "query": "Uzum Market saytida noutbuk qidir va narxlarni ko'rsat",
+      "mode": "computer_use",
+      "timestamp": 1794637080846,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Moliya"
+    },
+    {
+      "id": "q-1794637062369-tgg0",
+      "query": "Uzum saytida noutbuk qidir",
+      "mode": "computer_use",
+      "timestamp": 1794637062369,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1794636398884-mubs",
+      "query": "Telegram guruhimizga ertaga soat 10:00 da yiğiliş borligi haqida qisqa xabar yozib ber",
+      "mode": "general",
+      "timestamp": 1794636398884,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1794636367172-hq8e",
+      "query": "Telegram guruhimizga ertaga soat 10:00 da yiğiliş borligi haqida qisqa xabar yozib ber",
+      "mode": "general",
+      "timestamp": 1794636367172,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1794633296005-4g5x",
+      "query": "Image: oq-qora monoxrom effekt qosh va yoruglikni oshir",
+      "mode": "agent",
+      "timestamp": 1794633296005,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1794633280629-evls",
+      "query": "Video: Qisqa kosmik kema parvozi videosi",
+      "mode": "agent",
+      "timestamp": 1794633280629,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1794633186051-r781",
+      "query": "Video: Samarqand Registon uzra quyosh botishi",
+      "mode": "agent",
+      "timestamp": 1794633186051,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1794633159108-bcl2",
+      "query": "Image: Samarqand Registon",
+      "mode": "agent",
+      "timestamp": 1794633159108,
+      "time": "Hozirgina",
+      "userType": "registered",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1793684033407-12af",
+      "query": "salom",
+      "mode": "general",
+      "timestamp": 1793684033407,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1793676955625-5sri",
+      "query": "Seni kim yaratgan?",
+      "mode": "general",
+      "timestamp": 1793676955625,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1793676954943-fd31",
+      "query": "Seni kim yaratgan?",
+      "mode": "general",
+      "timestamp": 1793676954943,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1793676949643-3fl1",
+      "query": "Python da faylni qanday oqish mumkin?",
+      "mode": "general",
+      "timestamp": 1793676949643,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Dasturlash"
+    },
+    {
+      "id": "q-1793676948403-v4k5",
+      "query": "Python da faylni qanday oqish mumkin?",
+      "mode": "general",
+      "timestamp": 1793676948403,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Dasturlash"
+    },
+    {
+      "id": "q-1793676943111-l9qq",
+      "query": "Osh qanday tayyorlanadi? Qisqa javob ber.",
+      "mode": "general",
+      "timestamp": 1793676943111,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1793676940834-guzw",
+      "query": "Osh qanday tayyorlanadi? Qisqa javob ber.",
+      "mode": "general",
+      "timestamp": 1793676940834,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1793536625206-jc0r",
+      "query": "Salom, Orbi AI qanday ishlaydi?",
+      "mode": "general",
+      "timestamp": 1793536625206,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1793536621046-ejwq",
+      "query": "Salom, Orbi AI qanday ishlaydi?",
+      "mode": "general",
+      "timestamp": 1793536621046,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1793534502824-x7jh",
+      "query": "Sen AI agentmisan? Nimalar qila olasan?",
+      "mode": "general",
+      "timestamp": 1793534502824,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Avtomatlashtirish"
+    },
+    {
+      "id": "q-1793534498352-ul1m",
+      "query": "Sen AI agentmisan? Nimalar qila olasan?",
+      "mode": "general",
+      "timestamp": 1793534498352,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Avtomatlashtirish"
+    },
+    {
+      "id": "q-1793455111865-zvsr",
+      "query": "Saytni avtomatlashtirib ber",
+      "mode": "computer_use",
+      "timestamp": 1793455111865,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1793454805601-l9q0",
+      "query": "Saytni avtomatlashtirib ber",
+      "mode": "computer_use",
+      "timestamp": 1793454805601,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1793454800916-0rp7",
+      "query": "Salom, 1 jumlada javob ber",
+      "mode": "general",
+      "timestamp": 1793454800916,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1793454799926-9n15",
+      "query": "Salom, 1 jumlada javob ber",
+      "mode": "general",
+      "timestamp": 1793454799926,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1792659264535-5ghl",
+      "query": "Yaratuvching kim?",
+      "mode": "general",
+      "timestamp": 1792659264535,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1792659260989-a4qc",
+      "query": "Yaratuvching kim?",
+      "mode": "general",
+      "timestamp": 1792659260989,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1792659256210-gqpa",
+      "query": "Sen kimsan?",
+      "mode": "general",
+      "timestamp": 1792659256210,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1792659253323-qxwq",
+      "query": "Sen kimsan?",
+      "mode": "general",
+      "timestamp": 1792659253323,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Umumiy"
+    },
+    {
+      "id": "q-1790598410686-fjl4",
+      "query": "Telegram bot yaratish uchun Python kodi bering",
+      "mode": "code",
+      "timestamp": 1790598410686,
+      "time": "Hozirgina",
+      "userType": "guest",
+      "category": "Dasturlash"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Orbi AI",
+  "description": "Orbi AI — O'zbekistondagi zamonaviy sun'iy intellekt: AI O'qituvchi bilan 8 ta tilni noldan o'rganish, real vaqtda ovozli muloqot, internet qidiruvi, kod tahlili va aqlli yordamchi.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

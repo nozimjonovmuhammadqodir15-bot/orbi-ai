@@ -1,0 +1,299 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Foydalanuvchi profili, obuna tarifi va kunlik xabarlar limiti hisobi",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth foydalanuvchi identifikatori"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "description": "Foydalanuvchi elektron pochta manzili"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Foydalanuvchi ismi"
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Foydalanuvchi avatar rasmi havolasi"
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["free", "pro", "plus", "vip"],
+          "description": "Tarif rejasi"
+        },
+        "messagesToday": {
+          "type": "number",
+          "description": "Bugungi yuborilgan xabarlar soni"
+        },
+        "lastResetDate": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Oxirgi hisoblagich yangilangan sana (YYYY-MM-DD)"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"],
+          "description": "Tizimdagi roli"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Ro'yxatdan o'tgan server vaqti"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Oxirgi yangilanish server vaqti"
+        }
+      },
+      "required": ["uid", "email", "displayName", "plan", "messagesToday", "lastResetDate", "role", "createdAt", "updatedAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Administratorlar ro'yxati va huquqlari",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "AdminSecurityAlert": {
+      "title": "AdminSecurityAlert",
+      "description": "Admin xavfsizlik ogohlantiruvlari",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "ip": { "type": "string", "maxLength": 64 },
+        "attempts": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "allowed", "banned"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "clientId", "ip", "attempts", "status", "createdAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Foydalanuvchining bulutdagi suhbat sessiyasi va xabarlar tarixi",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["general", "web_search", "deep_search", "agent", "computer_use", "code", "data_analysis", "video_search", "maps_grounding"]
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "messages": {
+          "type": "array",
+          "description": "Oxirgi suhbat xabarlari ro'yxati (100 tagacha)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "title", "mode", "messages", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Foydalanuvchi haqida kontekstual AI xotira yozuvi",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "category": {
+          "type": "string",
+          "enum": ["profile", "interest", "preference", "goal", "fact"]
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "text", "category", "isActive", "createdAt", "updatedAt"]
+    },
+    "MediaCreation": {
+      "title": "MediaCreation",
+      "description": "Media Studio, Musiqa va 3D Studiyada yaratilgan ishlar metama'lumotlari",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["image", "video", "music", "3d"]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "aspectRatio": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "type", "prompt", "model", "createdAt"]
+    },
+    "GameScore": {
+      "title": "GameScore",
+      "description": "Orbi Öyin Studiyasi rekordlari va natijalari",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "gameMode": {
+          "type": "string",
+          "enum": ["orbital_defense", "nebula_dash"]
+        },
+        "score": {
+          "type": "number"
+        },
+        "wave": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "playerName", "gameMode", "score", "wave", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Foydalanuvchilarning shaxsiy profillari, tarif rejalari va kunlik limitlari"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Tizim administratorlari ro'yxati"
+    },
+    "/admin_security_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/AdminSecurityAlert" },
+      "description": "Xavfsizlik buzilishi haqidagi admin ogohlantiruvlari"
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Foydalanuvchilarning suhbat sessiyalari"
+    },
+    "/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "AI kontekstual xotira elementlari"
+    },
+    "/creations/{creationId}": {
+      "schema": { "$ref": "#/entities/MediaCreation" },
+      "description": "Media Studio, Musiqa va 3D generatsiya tarixi"
+    },
+    "/game_scores/{scoreId}": {
+      "schema": { "$ref": "#/entities/GameScore" },
+      "description": "Orbi Öyin Studiyasi foydalanuvchi rekordlari"
+    }
+  }
+}

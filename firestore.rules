@@ -1,0 +1,273 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Reusable Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email in [
+          'rizayevasayyora9494@gmail.com',
+          'nozimjonovmuhammadqodir15@gmail.com',
+          'nozimjonovmuhammadqodir15@gamil.com'
+        ];
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        isBootstrappedAdmin()
+      );
+    }
+
+    // Validation Blueprints
+    function isValidUserShape(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'plan', 'messagesToday', 'lastResetDate', 'role', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'photoURL', 'plan', 'messagesToday', 'lastResetDate', 'role', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() <= 254 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 1000)) &&
+        data.plan in ['free', 'pro', 'plus', 'vip'] &&
+        data.messagesToday is number && data.messagesToday >= 0 && data.messagesToday <= 100000 &&
+        data.lastResetDate is string && data.lastResetDate.size() >= 8 && data.lastResetDate.size() <= 20 &&
+        data.role in ['user', 'admin'] &&
+        (data.createdAt is timestamp || (data.createdAt is string && data.createdAt.size() <= 40)) &&
+        (data.updatedAt is timestamp || (data.updatedAt is string && data.updatedAt.size() <= 40));
+    }
+
+    function isValidAdminShape(data) {
+      return data.keys().hasAll(['uid', 'email', 'grantedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'grantedAt']) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() <= 254 &&
+        data.grantedAt is timestamp;
+    }
+
+    function isValidSecurityAlertShape(data) {
+      return data.keys().hasAll(['id', 'clientId', 'ip', 'attempts', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'clientId', 'ip', 'attempts', 'status', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.clientId is string && data.clientId.size() <= 128 &&
+        data.ip is string && data.ip.size() <= 64 &&
+        data.attempts is number && data.attempts >= 0 && data.attempts <= 1000 &&
+        data.status in ['pending', 'allowed', 'banned'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidChatShape(data) {
+      return data.keys().hasAll(['id', 'userId', 'title', 'mode', 'messages', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'userId', 'title', 'mode', 'model', 'messages', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.userId) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.mode in ['general', 'web_search', 'deep_search', 'agent', 'computer_use', 'code', 'data_analysis', 'video_search', 'maps_grounding'] &&
+        (!('model' in data) || (data.model is string && data.model.size() <= 64)) &&
+        data.messages is list && data.messages.size() <= 100 &&
+        (data.messages.size() == 0 || data.messages[0] is map) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMemoryShape(data) {
+      return data.keys().hasAll(['id', 'userId', 'text', 'category', 'isActive', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'userId', 'text', 'category', 'isActive', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.userId) &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 500 &&
+        data.category in ['profile', 'interest', 'preference', 'goal', 'fact'] &&
+        data.isActive is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCreationShape(data) {
+      return data.keys().hasAll(['id', 'userId', 'type', 'prompt', 'model', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'userId', 'type', 'prompt', 'model', 'aspectRatio', 'createdAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.userId) &&
+        data.type in ['image', 'video', 'music', '3d'] &&
+        data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 1000 &&
+        data.model is string && data.model.size() >= 1 && data.model.size() <= 80 &&
+        (!('aspectRatio' in data) || (data.aspectRatio is string && data.aspectRatio.size() <= 16)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidGameScoreShape(data) {
+      return data.keys().hasAll(['id', 'userId', 'playerName', 'gameMode', 'score', 'wave', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'userId', 'playerName', 'gameMode', 'score', 'wave', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.userId) &&
+        data.playerName is string && data.playerName.size() >= 1 && data.playerName.size() <= 80 &&
+        data.gameMode in ['orbital_defense', 'nebula_dash'] &&
+        data.score is number && data.score >= 0 && data.score <= 10000000 &&
+        data.wave is number && data.wave >= 1 && data.wave <= 10000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Health connectivity ping (get-only)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Users collection (PII strict owner/admin isolation)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) &&
+        isValidUserShape(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (isOwner(userId) && incoming().role == 'user' && incoming().plan == 'free' && incoming().messagesToday == 0)
+        );
+      allow update: if isValidId(userId) &&
+        isValidUserShape(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['plan', 'role', 'messagesToday', 'lastResetDate', 'displayName', 'photoURL', 'updatedAt'])) ||
+          (isOwner(userId) && incoming().role == existing().role && incoming().plan == existing().plan && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'messagesToday', 'lastResetDate', 'updatedAt']))
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // Admins registry
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId) &&
+        isValidAdminShape(incoming()) &&
+        isAdmin() &&
+        incoming().uid == adminId &&
+        incoming().grantedAt == request.time;
+      allow update: if isValidId(adminId) &&
+        isValidAdminShape(incoming()) &&
+        isAdmin() &&
+        incoming().uid == existing().uid &&
+        incoming().grantedAt == existing().grantedAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email']);
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+
+    // Admin Security Alerts
+    match /admin_security_alerts/{alertId} {
+      allow get: if isValidId(alertId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(alertId) && isAdmin() && isValidSecurityAlertShape(incoming()) && incoming().id == alertId && incoming().createdAt == request.time;
+      allow update: if isValidId(alertId) && isAdmin() && isValidSecurityAlertShape(incoming()) && incoming().id == existing().id && incoming().createdAt == existing().createdAt && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(alertId) && isAdmin();
+    }
+
+    // Chats collection (Strictly per-user ownership)
+    match /chats/{chatId} {
+      allow get: if isValidId(chatId) && isSignedIn() && (resource == null || existing().userId == request.auth.uid);
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(chatId) &&
+        isSignedIn() &&
+        isValidChatShape(incoming()) &&
+        incoming().id == chatId &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(chatId) &&
+        isSignedIn() &&
+        isValidChatShape(incoming()) &&
+        existing().userId == request.auth.uid &&
+        incoming().id == existing().id &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'mode', 'model', 'messages', 'updatedAt']);
+      allow delete: if isValidId(chatId) && isSignedIn() && existing().userId == request.auth.uid;
+    }
+
+    // Memories collection (Strictly per-user ownership)
+    match /memories/{memoryId} {
+      allow get: if isValidId(memoryId) && isSignedIn() && (resource == null || existing().userId == request.auth.uid);
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(memoryId) &&
+        isSignedIn() &&
+        isValidMemoryShape(incoming()) &&
+        incoming().id == memoryId &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(memoryId) &&
+        isSignedIn() &&
+        isValidMemoryShape(incoming()) &&
+        existing().userId == request.auth.uid &&
+        incoming().id == existing().id &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['text', 'category', 'isActive', 'updatedAt']);
+      allow delete: if isValidId(memoryId) && isSignedIn() && existing().userId == request.auth.uid;
+    }
+
+    // Creations metadata collection
+    match /creations/{creationId} {
+      allow get: if isValidId(creationId) && isSignedIn() && (resource == null || existing().userId == request.auth.uid);
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(creationId) &&
+        isSignedIn() &&
+        isValidCreationShape(incoming()) &&
+        incoming().id == creationId &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow delete: if isValidId(creationId) && isSignedIn() && existing().userId == request.auth.uid;
+    }
+
+    // Game Scores collection
+    match /game_scores/{scoreId} {
+      allow get: if isValidId(scoreId) && isSignedIn() && (resource == null || existing().userId == request.auth.uid);
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(scoreId) &&
+        isSignedIn() &&
+        isValidGameScoreShape(incoming()) &&
+        incoming().id == scoreId &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(scoreId) &&
+        isSignedIn() &&
+        isValidGameScoreShape(incoming()) &&
+        existing().userId == request.auth.uid &&
+        incoming().id == existing().id &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().score >= existing().score &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['playerName', 'score', 'wave', 'updatedAt']);
+      allow delete: if isValidId(scoreId) && isSignedIn() && existing().userId == request.auth.uid;
+    }
+  }
+}

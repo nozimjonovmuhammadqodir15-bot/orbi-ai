@@ -1,0 +1,102 @@
+[
+  {
+    "uid": "admin_primary_rizayeva",
+    "email": "rizayevasayyora9494@gmail.com",
+    "displayName": "Muhammadqodir Nozimjonov",
+    "plan": "vip",
+    "messagesToday": 1,
+    "lastResetDate": "2026-11-14",
+    "role": "admin",
+    "updatedAt": "2026-11-14T06:06:38.886Z"
+  },
+  {
+    "uid": "guest_default",
+    "email": "",
+    "displayName": "Foydalanuvchi",
+    "plan": "free",
+    "messagesToday": 3,
+    "lastResetDate": "2026-11-03",
+    "role": "user",
+    "updatedAt": "2026-11-03T03:35:55.625Z"
+  },
+  {
+    "uid": "rizayevasayyora9494@gmail.com",
+    "email": "",
+    "displayName": "Foydalanuvchi",
+    "plan": "vip",
+    "messagesToday": 0,
+    "lastResetDate": "2026-10-30",
+    "role": "user",
+    "updatedAt": "2026-10-30T14:16:44.327Z"
+  },
+  {
+    "uid": "usr_1792753841270",
+    "email": "nozimjonovmuhammadqodir15@gmail.com",
+    "displayName": "Muahmmadqodir",
+    "plan": "free",
+    "messagesToday": 1,
+    "lastResetDate": "2026-11-02",
+    "role": "user",
+    "updatedAt": "2026-11-02T05:51:10.737Z"
+  },
+  {
+    "uid": "usr_admin_owner",
+    "email": "rizayevasayyora9494@gmail.com",
+    "displayName": "Sayyora R. (Admin)",
+    "plan": "vip",
+    "messagesToday": 4,
+    "lastResetDate": "2026-11-03",
+    "role": "admin",
+    "updatedAt": "2026-11-03T05:03:12.589Z"
+  },
+  {
+    "uid": "vis_user_sayyora",
+    "email": "",
+    "displayName": "Foydalanuvchi",
+    "plan": "free",
+    "messagesToday": 0,
+    "lastResetDate": "2026-11-03",
+    "role": "user",
+    "updatedAt": "2026-11-03T05:33:45.906Z"
+  },
+  {
+    "uid": "vis_x6qwx0s_1790598475650",
+    "email": "",
+    "displayName": "Foydalanuvchi",
+    "plan": "free",
+    "messagesToday": 0,
+    "lastResetDate": "2026-11-03",
+    "role": "user",
+    "updatedAt": "2026-11-03T05:33:45.910Z"
+  },
+  {
+    "uid": "127.0.0.1",
+    "email": "",
+    "displayName": "Foydalanuvchi",
+    "plan": "free",
+    "messagesToday": 0,
+    "lastResetDate": "2026-11-03",
+    "role": "user",
+    "updatedAt": "2026-11-03T05:33:45.910Z"
+  },
+  {
+    "uid": "test_user_verify_1",
+    "email": "admin@orbi.ai",
+    "displayName": "Verify User",
+    "plan": "free",
+    "messagesToday": 2,
+    "lastResetDate": "2026-11-14",
+    "role": "user",
+    "updatedAt": "2026-11-14T06:18:51.825Z"
+  },
+  {
+    "uid": "test_verify_user",
+    "email": "test@example.com",
+    "displayName": "Test User",
+    "plan": "free",
+    "messagesToday": 1,
+    "lastResetDate": "2026-11-26",
+    "role": "user",
+    "updatedAt": "2026-11-26T10:35:28.701Z"
+  }
+]

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://ais-pre-elfr7342bxtkrx3zx4vbnn-914634142076.asia-southeast1.run.app/sitemap.xml
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1
